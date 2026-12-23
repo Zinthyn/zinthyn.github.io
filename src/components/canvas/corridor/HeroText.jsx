@@ -3,30 +3,15 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Text } from '@react-three/drei';
 import * as THREE from 'three';
 
-// Local fonts for sketch-style typography (TTF format required by troika)
 const RUBIK_SCRIBBLE_URL = '/fonts/RubikScribble-Regular.ttf';
 const CABIN_SKETCH_URL = '/fonts/CabinSketch-Regular.ttf';
 
-// Global flag - draw animation only happens ONCE per page load
-let hasPlayedDrawAnimation = false;
-
-/**
- * HeroText Component - Hand-drawn Style with Sketch Fonts
- * 
- * WOW Effects for Awwwards SOTD:
- * - ITOM in Rubik Scribble font (splits into letters during scroll)
- * - Creative developer in Cabin Sketch font (also splits)
- * - Floating micro-animations
- * - Parallax split effect
- * - RESPONSIVE: scales down on mobile
- */
 const HeroText = ({ position = [0, 0.3, 0] }) => {
     const groupRef = useRef();
     const letterRefs = useRef([]);
     const taglineRefs = useRef([]);
     const { camera } = useThree();
 
-    // Responsive scale based on screen width - FLUID (no breakpoints)
     const [scale, setScale] = useState(1);
 
     useEffect(() => {
@@ -47,36 +32,35 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
         return () => window.removeEventListener('resize', updateScale);
     }, []);
 
-    // Split and dodge state
     const splitAmount = useRef(0);
     const targetSplit = useRef(0);
     const floatY = useRef(0);
-    // Pre-allocate Vector3 to avoid per-frame garbage collection
     const worldPosVec = useRef(new THREE.Vector3());
 
-    // Letter positions for ITOM split effect
+    // Letter positions for ZINTHYN split effect
     const letters = useMemo(() => [
-        { char: 'I', baseX: -0.95, splitDir: -1.6, delay: 0 },
-        { char: 'T', baseX: -0.43, splitDir: -0.6, delay: 0 },
-        { char: 'O', baseX: 0.23, splitDir: 0.6, delay: 0 },
-        { char: 'M', baseX: 0.95, splitDir: 1.8, delay: 0 },
+        { char: 'Z', baseX: -1.26, splitDir: -1.8, delay: 0 },
+        { char: 'I', baseX: -0.84, splitDir: -1.2, delay: 0 },
+        { char: 'N', baseX: -0.42, splitDir: -0.6, delay: 0 },
+        { char: 'T', baseX:  0.00, splitDir:  0.0, delay: 0 },
+        { char: 'H', baseX:  0.42, splitDir:  0.6, delay: 0 },
+        { char: 'Y', baseX:  0.84, splitDir:  1.2, delay: 0 },
+        { char: 'N', baseX:  1.26, splitDir:  1.8, delay: 0 },
     ], []);
 
     // Tagline words for split effect
     const taglineWords = useMemo(() => [
-        { text: '<', baseX: -0.85, splitDir: -1.5, delay: 0 },
-        { text: 'creative', baseX: -0.4, splitDir: -0.8, delay: 0 },
-        { text: 'developer', baseX: 0.4, splitDir: 0.8, delay: 0 },
-        { text: '/>', baseX: 0.85, splitDir: 1.5, delay: 0 },
+        { text: '<', baseX: -1.0, splitDir: -1.5, delay: 0 },
+        { text: 'software', baseX: -0.42, splitDir: -0.8, delay: 0 },
+        { text: 'architect', baseX: 0.45, splitDir: 0.8, delay: 0 },
+        { text: '/>', baseX: 1.05, splitDir: 1.5, delay: 0 },
     ], []);
 
-    // Animation loop
-    useFrame((state, delta) => {
+    useFrame((state) => {
         if (!groupRef.current) return;
 
         const time = state.clock.elapsedTime;
 
-        // === SPLIT LOGIC based on camera distance ===
         groupRef.current.getWorldPosition(worldPosVec.current);
         const distance = camera.position.z - worldPosVec.current.z;
 
@@ -97,12 +81,10 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
 
         splitAmount.current = THREE.MathUtils.lerp(splitAmount.current, targetSplit.current, 0.08);
 
-        // Apply split to each letter of ITOM
         letterRefs.current.forEach((ref, i) => {
             if (ref) {
-                // Ensure opacity is 1
                 if (ref.material) ref.material.opacity = 1;
-                ref.scale.setScalar(1); // Ensure scale is 1, no lingering pop effect
+                ref.scale.setScalar(1);
 
                 const letter = letters[i];
                 ref.position.x = letter.baseX + letter.splitDir * splitAmount.current;
@@ -111,10 +93,8 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
             }
         });
 
-        // Apply split to tagline words
         taglineRefs.current.forEach((ref, i) => {
             if (ref) {
-                // Ensure opacity is 1
                 if (ref.material) ref.material.opacity = 1;
 
                 const word = taglineWords[i];
@@ -123,21 +103,18 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
             }
         });
 
-        // === FLOATING ANIMATION ===
         floatY.current = Math.sin(time * 0.5) * 0.02;
-        // Don't override Y position entirely, add to base
         groupRef.current.position.y = position[1] + floatY.current;
     });
 
     return (
         <group ref={groupRef} position={position} scale={[scale, scale, 1]}>
-            {/* ITOM Letters - Rubik Scribble font with fade-in animation */}
             {letters.map((letter, i) => (
                 <Text
-                    key={letter.char}
+                    key={`${letter.char}-${i}`}
                     ref={(el) => (letterRefs.current[i] = el)}
                     position={[letter.baseX, 0.2, 0]}
-                    fontSize={0.9}
+                    fontSize={0.62}
                     font={RUBIK_SCRIBBLE_URL}
                     color="#ffffff"
                     outlineWidth={0.012}
@@ -150,10 +127,9 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
                 </Text>
             ))}
 
-            {/* Tagline words - Cabin Sketch font with fade-in animation */}
             {taglineWords.map((word, i) => (
                 <Text
-                    key={word.text}
+                    key={`${word.text}-${i}`}
                     ref={(el) => (taglineRefs.current[i] = el)}
                     position={[word.baseX, -0.55, 0.3]}
                     fontSize={0.16}
@@ -167,22 +143,16 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
                 </Text>
             ))}
 
-            {/* Small decorative doodles around title */}
-            <SmallStar position={[-1.2, 0.55, 0]} scale={0.07} />
-            <SmallStar position={[1.25, 0.45, 0]} scale={0.05} />
-            <SmallStar position={[-1.0, -0.6, 0]} scale={0.04} />
-            <SmallStar position={[1.1, -0.55, 0]} scale={0.035} />
+            <SmallStar position={[-1.55, 0.55, 0]} scale={0.07} />
+            <SmallStar position={[1.55, 0.45, 0]} scale={0.05} />
+            <SmallStar position={[-1.25, -0.6, 0]} scale={0.04} />
+            <SmallStar position={[1.3, -0.55, 0]} scale={0.035} />
         </group>
     );
 };
 
-// Easing function
 const easeOutQuad = (t) => t * (2 - t);
 
-/**
- * Small decorative star - STATIC to avoid useFrame overhead
- * Parent HeroText already handles all animations
- */
 const SmallStar = ({ position, scale = 0.1 }) => {
     return (
         <group position={position} scale={scale}>

@@ -2,35 +2,25 @@ import { useScene } from '../../context/SceneContext';
 import { useGalleryProjects, useStudioContent, useAwards } from '../../hooks/useSanityData';
 import '../../styles/ScreenReaderOverlay.scss';
 
-/**
- * ScreenReaderOverlay — A7 Accessibility
- * 
- * Invisible HTML layer providing screen reader access to 3D canvas content.
- * Contains buttons/links matching interactive 3D elements (doors, rooms).
- * Visually hidden via .sr-only but fully accessible to assistive tech.
- */
 const ScreenReaderOverlay = () => {
     const { hasEntered, isInRoom, currentRoom, teleportTo, requestExit } = useScene();
-    
-    // Pobieranie danych do wygenerowania niewidocznego HTML-a dla SEO / robotów
+
     const projects = useGalleryProjects();
     const studio = useStudioContent();
     const awards = useAwards();
 
     return (
         <div className="sr-overlay" role="complementary" aria-label="Accessible navigation for 3D portfolio">
-            {/* Skip to content link */}
             <a href="#sr-main-nav" className="sr-only sr-focusable">
                 Skip to accessible navigation
             </a>
 
-            {/* Main accessible navigation */}
             <nav id="sr-main-nav" className="sr-only" aria-label="Portfolio rooms">
-                <h1>ITom — Creative Developer Portfolio</h1>
+                <h1>Tobii "Zinthyn" Emerentiana — Lead Software Architect</h1>
                 <h2>Portfolio Navigation</h2>
 
                 {!hasEntered && (
-                    <p>Welcome to ITom's interactive 3D portfolio. Click or press Enter on the doors to enter.</p>
+                    <p>Welcome to Zinthyn's interactive 3D portfolio. Click or press Enter on the doors to enter.</p>
                 )}
 
                 {hasEntered && !isInRoom && (
@@ -39,22 +29,22 @@ const ScreenReaderOverlay = () => {
                         <ul>
                             <li>
                                 <button onClick={() => teleportTo('about')} type="button">
-                                    About — My story, skills, and journey
+                                    About — My background, skills, and technical arsenal
                                 </button>
                             </li>
                             <li>
                                 <button onClick={() => teleportTo('gallery')} type="button">
-                                    The Gallery — My projects and work
+                                    The Gallery — My technical projects
                                 </button>
                             </li>
                             <li>
                                 <button onClick={() => teleportTo('contact')} type="button">
-                                    Contact — Get in touch with me
+                                    Contact — Connect on Discord and GitHub
                                 </button>
                             </li>
                             <li>
                                 <button onClick={() => teleportTo('studio')} type="button">
-                                    The Studio — Technologies and experience
+                                    The Studio — Showreel, graphic presets, and dev logs
                                 </button>
                             </li>
                         </ul>
@@ -73,15 +63,14 @@ const ScreenReaderOverlay = () => {
                             Go back to corridor
                         </button>
 
-                        {/* Room-specific content descriptions */}
                         {currentRoom === 'about' && (
                             <div aria-label="About room content">
-                                <h3>About Me</h3>
-                                <p>This room contains my personal story, awards, journey milestones, and technology skills displayed as interactive balloons.</p>
-                                
+                                <h3>About Tobii "Zinthyn" Emerentiana</h3>
+                                <p>Based in Serbia, operating at RedPanda Data. Senior Systems Engineer with 2.5+ years of experience in FiveM (Lua), alt:V (TypeScript), cloud infrastructure, and cybersecurity.</p>
+
                                 {awards && (
                                     <section>
-                                        <h4>My Awards</h4>
+                                        <h4>Milestones</h4>
                                         <ul>
                                             {awards.sotd && awards.sotd.items && awards.sotd.items.map((a, i) => (
                                                 <li key={i}>{a.label} - {a.date} {a.url && <a href={a.url}>View</a>}</li>
@@ -99,9 +88,9 @@ const ScreenReaderOverlay = () => {
                         )}
                         {currentRoom === 'gallery' && (
                             <div aria-label="Gallery room content">
-                                <h3>My Projects</h3>
-                                <p>Browse through my portfolio projects displayed on paper cards. Click on a project card to see details and visit the live site.</p>
-                                
+                                <h3>Technical Projects</h3>
+                                <p>Browse through Zinthyn's technical projects displayed on paper cards. Click on a project card to see details.</p>
+
                                 {projects && projects.length > 0 && (
                                     <ul>
                                         {projects.map((p, i) => (
@@ -117,14 +106,14 @@ const ScreenReaderOverlay = () => {
                         )}
                         {currentRoom === 'contact' && (
                             <div aria-label="Contact room content">
-                                <h3>Contact Me</h3>
-                                <p>Find my social media links displayed as floating barrels. Click to visit my profiles on LinkedIn, GitHub, and other platforms.</p>
+                                <h3>Contact Zinthyn</h3>
+                                <p>Connect with Tobii "Zinthyn" Emerentiana on Discord (Zinthyn.) or GitHub (github.com/Zinthyn).</p>
                             </div>
                         )}
                         {currentRoom === 'studio' && (
                             <div aria-label="Studio room content">
                                 <h3>The Studio</h3>
-                                <p>Explore my experience and skills on rotating monitors. Click a monitor to read detailed information about my work.</p>
+                                <p>Explore Zinthyn's showreel, graphic presets, and technical deep-dives on rotating monitors.</p>
 
                                 {studio && studio.length > 0 && (
                                     <ul>
@@ -140,7 +129,6 @@ const ScreenReaderOverlay = () => {
                             </div>
                         )}
 
-                        {/* Quick navigation to other rooms */}
                         <h3>Quick Navigation</h3>
                         <ul>
                             {currentRoom !== 'about' && (
@@ -160,7 +148,6 @@ const ScreenReaderOverlay = () => {
                 )}
             </nav>
 
-            {/* Live region for state changes */}
             <div aria-live="polite" aria-atomic="true" className="sr-only">
                 {isInRoom && `Entered ${currentRoom} room`}
             </div>

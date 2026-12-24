@@ -1,0 +1,359 @@
+write_file("src/config/portfolioData.js", """
+export const SITE_INFO = {
+brand: 'Zinthyn',
+title: "Zinthyn's Kilima Portfolio",
+subtitle: 'Full-Stack, FiveM & Interactive 3D Developer',
+url: 'https://zinthyn.github.io/',
+github: 'https://github.com/Zinthyn',
+discord: 'zinthyn',
+email: 'hello@zinthyn.dev',
+location: 'Kilima Village · Cyberspace'
+};
+
+export const CHARACTERS = [
+{
+id: 'fox',
+name: 'Fox',
+title: 'Kilima Scout & Explorer',
+format: 'glb',
+modelUrl: './models/characters/fox/model.glb',
+height: 1.56,
+accent: '#f4a261',
+avatarEmoji: '🦊',
+npcHome: { x: -16, z: 16, rotY: 2.3 },
+bio: 'Nimble trailblazer who knows every shortcut between Kilima Plaza, the Lakeside Pier, and the hidden Elderwood glade.'
+},
+{
+id: 'violet',
+name: 'Violet Flameheart',
+title: 'Elderwood Mystic & UI Architect',
+format: 'fbx',
+modelUrl: './models/characters/violet/final.fbx',
+albedoUrl: './models/characters/violet/Basecolor_0.png',
+height: 1.72,
+accent: '#c77dff',
+avatarEmoji: '🔮',
+npcHome: { x: -15, z: -12, rotY: 0.7 },
+bio: 'Master of arcane interfaces, visual shaders, and atmospheric design who bridges Elderwood magic with silky 60fps UI.'
+},
+{
+id: 'link',
+name: 'Link',
+title: 'Gameplay & Systems Engineer',
+format: 'fbx',
+modelUrl: './models/characters/link/link.fbx',
+textureBase: './models/characters/link/',
+height: 1.74,
+accent: '#52b788',
+avatarEmoji: '🗡️',
+npcHome: { x: 5.5, z: -16, rotY: -0.35 },
+bio: 'Seasoned adventurer and core gameplay architect specializing in responsive movement, physics, and multiplayer state sync.'
+},
+{
+id: 'gunfighter',
+name: 'Armored Gunfighter',
+title: 'Backend, Security & Netcode Vanguard',
+format: 'fbx',
+modelUrl: './models/characters/gunfighter/final.fbx',
+albedoUrl: './models/characters/gunfighter/Basecolor_0.png',
+height: 1.84,
+accent: '#64b5f6',
+avatarEmoji: '🛡️',
+npcHome: { x: 15.5, z: -7, rotY: -1.1 },
+bio: 'Heavily armored defender of low-latency server infrastructure, anti-cheat pipelines, and rock-solid FiveM server architectures.'
+}
+];
+
+export const BUILDINGS = [
+{
+id: 'homestead',
+name: "Zinthyn's Homestead Cottage",
+shortName: 'Homestead',
+category: 'About Me',
+icon: '🏡',
+x: -24,
+z: -14,
+rotY: 0.48,
+width: 10.5,
+depth: 9.0,
+wallHeight: 4.2,
+roofStyle: 'cobalt',
+description: 'Step inside Zinthyn’s personal cottage to read the developer story, design ethos, and milestones.'
+},
+{
+id: 'townhall',
+name: 'Kilima Town Hall',
+shortName: 'Projects Hall',
+category: 'Projects',
+icon: '🏛️',
+x: 0,
+z: -29,
+rotY: 0,
+width: 14.0,
+depth: 10.5,
+wallHeight: 5.0,
+roofStyle: 'cobalt',
+hasClockGable: true,
+description: 'The grand village hall showcasing Zinthyn’s flagship web apps, FiveM frameworks, and 3D WebGL worlds.'
+},
+{
+id: 'smithy',
+name: "Artificer's Smithy & Lab",
+shortName: 'Skills Forge',
+category: 'Skills & Tech',
+icon: '⚒️',
+x: 24,
+z: -13,
+rotY: -0.52,
+width: 10.5,
+depth: 8.8,
+wallHeight: 4.2,
+roofStyle: 'slate',
+description: 'Inspect the workbench and forge to view Zinthyn’s languages, game engines, frameworks, and skill mastery levels.'
+},
+{
+id: 'tavern',
+name: "Ormuu's Horn Guild Tavern",
+shortName: 'Contact Tavern',
+category: 'Contact & Socials',
+icon: '🍺',
+x: 23,
+z: 14,
+rotY: -2.25,
+width: 11.0,
+depth: 9.0,
+wallHeight: 4.3,
+roofStyle: 'cobalt',
+description: 'Pull up a chair by the hearth, grab social links, or drop a direct commission message in the guild mailbox.'
+}
+];
+
+export const LANDMARKS = [
+{ id: 'plaza', name: 'Kilima Village Fountain', icon: '⛲', x: 0, z: 0 },
+{ id: 'windmill', name: 'Windmill Overlook', icon: '🌬️', x: -36, z: 4 },
+{ id: 'pier', name: 'Kilima Lakeside Pier', icon: '🎣', x: -20, z: 20 },
+{ id: 'elderwood', name: 'Elderwood Twilight Shrine', icon: '✨', x: -36, z: -32 }
+];
+
+export const PORTFOLIO_CONTENT = {
+homestead: {
+eyebrow: 'ZINTHYN’S HOMESTEAD · ABOUT ME',
+title: 'Welcome Home, Traveler',
+lead: 'I’m Zinthyn — a developer obsessed with turning ordinary websites, game servers, and tools into unforgettable interactive worlds.',
+sections: [
+{
+heading: 'Who I Am',
+body: 'Blending full-stack web engineering with FiveM scripting, real-time 3D WebGL, and custom UI/HUD design, I build software that feels alive. Whether architecting high-concurrency roleplay server systems or crafting a cozy browser-based 3D village, performance and player feel always come first.'
+},
+{
+heading: 'Engineering Philosophy',
+bullets: [
+'Craft over clutter — every interface should feel tactile, crisp, and effortless at 60 FPS.',
+'Full-stack ownership — from GLSL shaders and client HUDs down to databases and netcode.',
+'Playful polish — subtle sound cues, smooth motion, and world-building turn visitors into explorers.'
+]
+}
+],
+stats: [
+{ label: 'Core Focus', value: 'WebGL · FiveM · Full-Stack' },
+{ label: 'Target Frame Rate', value: '60 FPS Smooth' },
+{ label: 'Current Quest', value: 'Open for Exciting Builds' }
+]
+},
+townhall: {
+eyebrow: 'KILIMA TOWN HALL · FEATURED PROJECTS',
+title: 'The Grand Project Archive',
+lead: 'Explore a curated showcase of interactive web experiences, FiveM gameplay frameworks, and real-time 3D tooling. Customize these cards anytime in src/config/portfolioData.js.',
+projects: [
+{
+name: 'Kilima 3D Interactive Portfolio',
+badge: 'Three.js · GLSL · Vite',
+summary: 'The very world you are walking through — custom painted sky & water shaders, 14,000+ GPU-instanced wind grass blades, walkable cottages, Palia HUD, and multi-character FBX/GLB loading.',
+highlights: ['ACES Filmic lighting & live day/night cycle', 'Real FBX + GLB character pipeline', 'Fishing, bug catching, gliding & fast travel'],
+demoUrl: 'https://zinthyn.github.io/',
+repoUrl: 'https://github.com/Zinthyn'
+},
+{
+name: 'FiveM Modular Roleplay Framework',
+badge: 'Lua · TypeScript · NUI',
+summary: 'High-performance multiplayer gameplay systems featuring custom diegetic NUI interfaces, inventory state bags, optimized 0.01ms client loops, and server-side security validation.',
+highlights: ['Sub-0.02ms resmon client overhead', 'Custom radial menus & animated HUDs', 'Zero-trust server event validation'],
+demoUrl: 'https://zinthyn.github.io/',
+repoUrl: 'https://github.com/Zinthyn'
+},
+{
+name: 'Real-Time 3D Asset Studio & Viewer',
+badge: 'WebGL · PBR · Tooling',
+summary: 'Browser-based inspection tool for previewing GLB/FBX character rigs, skeletal animations, texture maps, and lighting presets with zero desktop software required.',
+highlights: ['Instant drag-and-drop GLB/FBX preview', 'Auto scale & bone animation playback', 'Export-ready lighting diagnostics'],
+demoUrl: 'https://zinthyn.github.io/',
+repoUrl: 'https://github.com/Zinthyn'
+},
+{
+name: 'Cloud Telemetry & Server Dashboard',
+badge: 'Node.js · WebSockets · SQL',
+summary: 'Live analytics and moderation dashboard streaming real-time player events, economy metrics, and automated health alerts with sub-second updates.',
+highlights: ['Live WebSocket telemetry streams', 'Role-based access & audit logging', 'Clean dark-glass operational UI'],
+demoUrl: 'https://zinthyn.github.io/',
+repoUrl: 'https://github.com/Zinthyn'
+}
+]
+},
+smithy: {
+eyebrow: "ARTIFICER'S SMITHY · SKILLS & TECH STACK",
+title: 'Mastery & Craftsmanship',
+lead: 'Every great village runs on forged tools and reliable architecture. Here are the skills honed at the workbench:',
+skillGroups: [
+{
+group: 'Game & 3D Engineering',
+skills: [
+{ name: 'Three.js / WebGL / GLSL Shaders', level: 92, rank: 'Master' },
+{ name: 'FiveM / CitizenFX (Lua & JS)', level: 95, rank: 'Grandmaster' },
+{ name: 'Blender 3D / GLB & FBX Pipelines', level: 84, rank: 'Artisan' },
+{ name: 'Game Physics, AI & State Sync', level: 88, rank: 'Master' }
+]
+},
+{
+group: 'Frontend & UI Craft',
+skills: [
+{ name: 'JavaScript (ESNext) & TypeScript', level: 94, rank: 'Grandmaster' },
+{ name: 'Custom Game HUDs / NUI / CSS3', level: 96, rank: 'Grandmaster' },
+{ name: 'Vite / React / Modern Tooling', level: 90, rank: 'Master' },
+{ name: 'Web Audio & Micro-Interactions', level: 85, rank: 'Artisan' }
+]
+},
+{
+group: 'Backend & Infrastructure',
+skills: [
+{ name: 'Node.js / Express / WebSockets', level: 89, rank: 'Master' },
+{ name: 'MySQL / PostgreSQL / Redis', level: 86, rank: 'Artisan' },
+{ name: 'Git / GitHub Actions CI/CD', level: 91, rank: 'Master' },
+{ name: 'Security & Anti-Exploit Design', level: 88, rank: 'Master' }
+]
+}
+]
+},
+tavern: {
+eyebrow: "ORMUU'S HORN TAVERN · CONTACT & SOCIALS",
+title: 'Send a Raven or Pull Up a Stool',
+lead: 'Want to collaborate on a 3D web experience, custom FiveM framework, or standout portfolio? Reach out through any channel below.',
+links: [
+{ label: 'GitHub', value: 'github.com/Zinthyn', url: 'https://github.com/Zinthyn', icon: '💻' },
+{ label: 'Live Portfolio', value: 'zinthyn.github.io', url: 'https://zinthyn.github.io/', icon: '🌐' },
+{ label: 'Discord', value: '@zinthyn', url: 'https://discord.com', icon: '💬' },
+{ label: 'Email', value: 'hello@zinthyn.dev', url: 'mailto:hello@zinthyn.dev', icon: '✉️' }
+]
+},
+elderwood: {
+eyebrow: 'ELDERWOOD TWILIGHT SHRINE · SECRET R&D GROVE',
+title: 'Echoes of the Elderwood',
+lead: 'You found the hidden bioluminescent grove beyond Kilima’s hills! This shrine celebrates experimental shaders, procedural art, and upcoming prototypes.',
+sections: [
+{
+heading: 'Current Lab Experiments',
+bullets: [
+'Custom GLSL procedural clouds, twin Palia moons, and real-time Fresnel water reflections.',
+'GPU-instanced 14,000-blade wind-reactive foliage running smoothly inside a browser tab.',
+'Next up: Multiplayer WebSocket visitor ghosts so friends can explore zinthyn.github.io together!'
+]
+}
+],
+stats: [
+{ label: 'Secret Found', value: '+250 Renown' },
+{ label: 'Biome', value: 'Elderwood Twilight' },
+{ label: 'Magic Level', value: 'Bioluminescent' }
+]
+}
+};
+
+export const NPC_DIALOGUES = {
+fox: {
+greeting: "Hey! Welcome to Kilima Village! Have you tried climbing Windmill Hill and double-tapping Space to glide over the plaza yet?",
+options: [
+{
+label: 'Tell me about Zinthyn’s village!',
+reply: "Every cottage here is fully walk-in! Start at the Homestead on the west side for Zinthyn's story, then head straight north to Kilima Town Hall for the featured projects."
+},
+{
+label: 'Any secret spots nearby?',
+reply: "Follow the purple glowing trees past the northwest ridge! The Elderwood Twilight Shrine hides Zinthyn's experimental R&D lab — and huge Renown."
+},
+{
+label: 'Where can I relax for a bit?',
+reply: "Head down to the Lakeside Pier to the southwest! Equip your Fishing Rod with [2] and cast into the shimmering water for Kilima Trout."
+}
+]
+},
+violet: {
+greeting: "Greetings, traveler. The twilight energies around this portfolio are humming nicely today—every border, shader, and compass pin is tuned by hand.",
+options: [
+{
+label: 'How does the world look so atmospheric?',
+reply: "ACES Filmic tone mapping, a custom GLSL painted sky dome with Palia’s twin moons, Fresnel water ripples, and over 14,000 wind-swept grass blades!"
+},
+{
+label: 'Can I swap characters anytime?',
+reply: "Press [C] to open the Wardrobe! You can play as Fox, Link, Armored Gunfighter, or myself—or even drag-and-drop new Mixamo .glb models right onto the screen."
+},
+{
+label: 'What awaits in the Elderwood?',
+reply: "Bioluminescent flora, drifting arcane spores, and a shrine detailing Zinthyn's next-generation WebGL & multiplayer experiments."
+}
+]
+},
+link: {
+greeting: "Good timing! I’m keeping watch outside Kilima Town Hall. Step right through the open doors behind me to inspect Zinthyn’s flagship projects.",
+options: [
+{
+label: 'What’s inside Kilima Town Hall?',
+reply: "The full Project Archive — FiveM frameworks, 3D WebGL experiences, real-time dashboards, and direct links to live demos and GitHub repos."
+},
+{
+label: 'I noticed you have skeletal animations!',
+reply: "Good eye! My FBX rig came packed with a full skeleton and animation track, and the loader automatically resolves my textures and plays them cleanly."
+},
+{
+label: 'Any tips for exploring faster?',
+reply: "Hold Shift to sprint, double-tap Space to unfurl your glider, or press [M] to open the Parchment Map and Fast Travel straight to any landmark!"
+}
+]
+},
+gunfighter: {
+greeting: "Systems nominal, frame times locked. You’re standing outside the Artificer's Smithy—Zinthyn’s engineering forge and tech stack vault.",
+options: [
+{
+label: 'What tools and languages are forged here?',
+reply: "Walk right inside and inspect the lectern: Lua & CitizenFX for FiveM, JavaScript/TypeScript, Three.js & GLSL, Node.js, SQL, and hardened server architecture."
+},
+{
+label: 'Where can I hire or contact Zinthyn?',
+reply: "Head south across the stone path to Ormuu's Horn Guild Tavern. All GitHub, Discord, and email channels—plus the guild mailbox—wait inside."
+},
+{
+label: 'Are those Palium ore nodes mineable?',
+reply: "Affirmative. Equip your Pickaxe with [4], walk up to any glowing blue ore vein around the village perimeter, and click to mine it for Renown."
+}
+]
+}
+};
+
+export const TOOLS = [
+{ slot: 1, id: 'hand', name: 'Interact', icon: '✋', desc: 'Talk to villagers & inspect cottages' },
+{ slot: 2, id: 'rod', name: 'Fishing Rod', icon: '🎣', desc: 'Cast into Kilima Lake at the Pier' },
+{ slot: 3, id: 'belt', name: 'Bug Belt', icon: '🦋', desc: 'Catch glowing meadow butterflies' },
+{ slot: 4, id: 'pick', name: 'Pickaxe', icon: '⛏️', desc: 'Mine Palium & Copper ore nodes' },
+{ slot: 5, id: 'axe', name: 'Axe', icon: '🪓', desc: 'Harvest Kilima timber & Flow wood' },
+{ slot: 6, id: 'glider', name: 'Glider', icon: '🪁', desc: 'Double-tap Space in midair to glide' },
+{ slot: 7, id: 'camera', name: 'Photo Mode', icon: '📷', desc: 'Toggle HUD for clean screenshots' },
+{ slot: 8, id: 'map', name: 'Kilima Map', icon: '🗺️', desc: 'Open Parchment Fast-Travel Map' }
+];
+
+export const EMOTES = [
+{ id: 'wave', name: 'Wave', icon: '👋' },
+{ id: 'cheer', name: 'Cheer', icon: '🎉' },
+{ id: 'spin', name: 'Twirl', icon: '✨' },
+{ id: 'bow', name: 'Bow', icon: '🙇' },
+{ id: 'jump', name: 'Celebrate', icon: '🌟' },
+{ id: 'ponder', name: 'Ponder', icon: '🤔' }
+];
+""")
